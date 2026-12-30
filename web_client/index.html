@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoSpa Detailing | Panel de Gestión y Calidad</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Barra de navegación superior -->
+    <header class="navbar">
+        <div class="nav-brand">
+            <div class="logo">AUTO<span>SPA</span> DETAILING</div>
+            <p class="subtitle">Sistema Multiplataforma de Gestión Automotriz • ISO 25010</p>
+        </div>
+        <div class="status-indicator" id="apiStatus">
+            <span class="dot"></span> Conectando al servidor...
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Sección de Métricas en Tiempo Real (Conectado a /api/resumen) -->
+        <section class="metrics-grid">
+            <div class="metric-card">
+                <span class="metric-label">Total Citas</span>
+                <strong class="metric-value" id="metricTotal">0</strong>
+            </div>
+            <div class="metric-card warning">
+                <span class="metric-label">Pendientes</span>
+                <strong class="metric-value" id="metricPendientes">0</strong>
+            </div>
+            <div class="metric-card info">
+                <span class="metric-label">En Proceso</span>
+                <strong class="metric-value" id="metricProceso">0</strong>
+            </div>
+            <div class="metric-card success">
+                <span class="metric-label">Finalizadas</span>
+                <strong class="metric-value" id="metricFinalizadas">0</strong>
+            </div>
+            <div class="metric-card revenue">
+                <span class="metric-label">Ingresos Totales (Finalizados)</span>
+                <strong class="metric-value" id="metricIngresos">$0</strong>
+            </div>
+        </section>
+
+        <!-- Contenido Principal: Formulario + Tabla -->
+        <div class="content-grid">
+            <!-- Formulario de Nueva Reserva -->
+            <section class="card form-section">
+                <h2>Registrar Nueva Cita</h2>
+                <form id="citaForm">
+                    <div class="input-group">
+                        <label for="cliente">Nombre del Cliente</label>
+                        <input type="text" id="cliente" placeholder="Ej. Laura Gómez" minlength="2" maxlength="60" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="placa">Placa del Vehículo</label>
+                        <input type="text" id="placa" placeholder="Ej. ABC123" minlength="5" maxlength="10" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="servicio">Servicio Solicitado</label>
+                        <select id="servicio" required>
+                            <option value="Lavado Básico">Lavado Básico — $25.000</option>
+                            <option value="Lavado Premium">Lavado Premium — $45.000</option>
+                            <option value="Polichado y Encerado">Polichado y Encerado — $120.000</option>
+                            <option value="Detallado Cerámico">Detallado Cerámico — $350.000</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">Confirmar Reserva</button>
+                </form>
+                <div id="mensaje" class="alert hidden"></div>
+            </section>
+
+            <!-- Tabla de Cola de Atención -->
+            <section class="card list-section">
+                <div class="header-flex">
+                    <h2>Cola de Atención en Tiempo Real</h2>
+                    <button id="btnRefrescar" class="btn-secondary">↻ Actualizar</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Placa</th>
+                                <th>Cliente</th>
+                                <th>Servicio</th>
+                                <th>Valor</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaCitas">
+                            <tr>
+                                <td colspan="7" class="empty-row">Cargando registros...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
